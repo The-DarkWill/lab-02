@@ -1,52 +1,69 @@
-#include "product.hpp"
-#include "part.hpp"
+#include "Product.hpp"
+#include "Part.hpp"
 #include <iostream>
 
-// Конструктор изделия
-Product::Product(const std::string& name, ProductType type)
-    : name(name), type(type) {
-    std::cout << "[Product] Created: " << name << std::endl;
-}
+namespace furniture
+{
 
-// Деструктор изделия: уничтожает все свои детали, композиция
-Product::~Product() {
-    std::cout << "[Product] Destroying '" << name << "'. Disposing of parts..." << std::endl;
-    for (Part* part : parts) {
-        delete part;  // Целое отвечает за время жизни частей
-    }
-    std::cout << "[Product] '" << name << "' fully destroyed." << std::endl;
-}
-
-// Добавление детали в комплект изделия
-void Product::AddPart(Part* part) {
-    parts.push_back(part);
-    std::cout << "[Product] Part '" << part->GetName()
-        << "' added to '" << name << "'." << std::endl;
-}
-
-// Сборка изделия с проверкой комплектности
-void Product::Assemble() {
-    // ПРАВИЛО 6: Комплектность при сборке
-    int requiredCount = 0;
-    if (type == ProductType::Table) requiredCount = 5;
-    else if (type == ProductType::Chair) requiredCount = 6;
-    else if (type == ProductType::Wardrobe) requiredCount = 10;
-
-    // Проверка: все необходимые детали должны присутствовать одновременно
-    if (static_cast<int>(parts.size()) < requiredCount) {
-        std::cerr << "[Error] Assembly impossible! Incomplete set for '" << name
-            << "'. Required: " << requiredCount
-            << ", available: " << parts.size() << std::endl;
-        return;
+    Product::Product(std::string_view name, ProductType type)
+        : m_name{ name }
+        , m_type{ type }
+    {
+        std::cout << "[" << TAG << "] Создано изделие: " << m_name << std::endl;
     }
 
-    std::cout << "[Product] '" << name << "' successfully assembled from "
-        << parts.size() << " parts!" << std::endl;
-}
+    Product::~Product()
+    {
+        std::cout << "[" << TAG << "] Уничтожение изделия " << m_name
+            << ". Уничтожаем комплект деталей..." << std::endl;
+        for (Part* part : m_parts)
+        {
+            delete part;
+        }
+        std::cout << "[" << TAG << "] Изделие " << m_name << " полностью уничтожено." << std::endl;
+    }
 
-// Вывод состояния изделия
-void Product::PrintState() const {
-    std::cout << "[Product] " << name
-        << ", Type: " << static_cast<int>(type)
-        << ", Parts count: " << parts.size() << std::endl;
+    void Product::AddPart(Part* part)
+    {
+        m_parts.push_back(part);
+        std::cout << "[" << TAG << "] В " << m_name
+            << " добавлена деталь: " << part->GetName() << std::endl;
+    }
+
+    void Product::Assemble()
+    {
+        // ПРАВИЛО 6: Комплектность при сборке
+        int requiredCount = 0;
+        if (m_type == ProductType::eTable)
+        {
+            requiredCount = 5;
+        }
+        else if (m_type == ProductType::eChair)
+        {
+            requiredCount = 6;
+        }
+        else if (m_type == ProductType::eWardrobe)
+        {
+            requiredCount = 10;
+        }
+
+        if (static_cast<int>(m_parts.size()) < requiredCount)
+        {
+            std::cerr << "[Ошибка] Сборка невозможна! Неполный комплект для " << m_name
+                << ". Требуется: " << requiredCount
+                << ", есть: " << m_parts.size() << std::endl;
+            return;
+        }
+
+        std::cout << "[" << TAG << "] " << m_name << " успешно собрано из "
+            << m_parts.size() << " деталей!" << std::endl;
+    }
+
+    void Product::PrintState() const
+    {
+        std::cout << "[" << TAG << "] " << m_name
+            << ", Тип: " << static_cast<int>(m_type)
+            << ", Деталей в комплекте: " << m_parts.size() << std::endl;
+    }
+
 }

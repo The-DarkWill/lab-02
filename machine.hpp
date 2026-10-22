@@ -1,25 +1,64 @@
 #pragma once
-
 #include <string>
+#include <string_view>
 #include "Enums.hpp"
 
-class Part;  // Предварительное объявление для указателя
+namespace furniture
+{
 
-// Станок выполняет одну технологическую операцию над деталью.
-class Machine {
-private:
-    std::string name;   // Название станка
-    MachineType type;   // Тип технологической операции
-    MachineState state; // Текущее состояние работоспособности
-    Part* currentPart;  // Указатель на обрабатываемую деталь (агрегация)
+    class Part;
 
-public:
-    Machine(const std::string& name, MachineType type);
-    ~Machine();
+    // Станок выполняет одну технологическую операцию над деталью.
+    // Связь с деталью — агрегация.
+    class Machine
+    {
+    public:
+        Machine(std::string_view name, MachineType type);
 
-    // Содержательные методы
-    void AssignPart(Part* part);  // Назначить деталь для обработки
-    void StartProcessing();       // Запустить обработку детали
-    void BreakDown();             // Перевести станок в состояние поломки
-    void PrintState() const;      // Печать состояния станка
-};
+        Machine(const Machine&) = delete;
+        Machine(Machine&&) = delete;
+        Machine& operator=(const Machine&) = delete;
+        Machine& operator=(Machine&&) = delete;
+
+        ~Machine();
+
+        // Назначить деталь для обработки
+        void AssignPart(Part* part);
+
+        // Запустить обработку детали
+        void StartProcessing();
+
+        // Перевести станок в состояние поломки
+        void BreakDown();
+
+        // Печать состояния станка
+        void PrintState() const;
+
+        // Получение названия станка
+        [[nodiscard]] std::string_view GetName() const
+        {
+            return m_name;
+        }
+
+        // Получение типа станка
+        [[nodiscard]] auto GetType() const
+        {
+            return m_type;
+        }
+
+        // Получение состояния станка
+        [[nodiscard]] auto GetState() const
+        {
+            return m_state;
+        }
+
+    private:
+        static constexpr auto TAG = "machine";
+
+        std::string  m_name;
+        MachineType  m_type;
+        MachineState m_state{ MachineState::eWorking };
+        Part* m_currentPart{ nullptr };
+    };
+
+}

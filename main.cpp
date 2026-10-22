@@ -1,93 +1,93 @@
 #include <iostream>
-#include "product.hpp"
-#include "part.hpp"
-#include "machine.hpp"
+#include "Product.hpp"
+#include "Part.hpp"
+#include "Machine.hpp"
+
+using namespace furniture;
 
 // Функция демонстрирует работу с объектами по ссылке и по указателю
-void ProcessOnMachine(Part& part, Machine* machine) {
-    std::cout << "\n--- Passing part to machine via reference and pointer ---" << std::endl;
+void ProcessOnMachine(Part& part, Machine* machine)
+{
+    std::cout << "\n--- Передача детали через ссылку и указатель ---" << std::endl;
     machine->AssignPart(&part);
     machine->StartProcessing();
 }
 
-int main() {
+int main()
+{
     setlocale(LC_ALL, "Russian");
 
-    std::cout << "=== MEMORY & LIFETIME DEMONSTRATION ===" << std::endl;
+    std::cout << "=== ДЕМОНСТРАЦИЯ ПАМЯТИ И ЖИЗНЕННОГО ЦИКЛА ===" << std::endl;
 
     // 1. Статическая инициализация объекта (в стеке)
-    Machine staticMachine("Sanding_Shop1", MachineType::Sanding);
+    Machine staticMachine("Sanding_Shop1", MachineType::eSanding);
 
     // 2. Динамическая инициализация через new/delete
-    Part* dynamicPart = new Part("Oak_Tabletop", Material::SolidWood);
+    Part* dynamicPart = new Part("Tabletop_Oak", Material::eSolidWood);
 
     // 3. Динамический массив объектов (требуется конструктор по умолчанию)
-    std::cout << "\n--- Creating dynamic array of objects ---" << std::endl;
+    std::cout << "\n--- Создание динамического массива объектов ---" << std::endl;
     Part* partsArray = new Part[3];
     delete[] partsArray;
 
     // 4. Массив указателей на динамические объекты
-    std::cout << "\n--- Creating array of pointers to dynamic objects ---" << std::endl;
-    Part** pointersArray = new Part * [2];
-    pointersArray[0] = new Part("Leg_1", Material::SolidWood);
-    pointersArray[1] = new Part("Leg_2", Material::SolidWood);
+    std::cout << "\n--- Создание массива указателей на динамические объекты ---" << std::endl;
+    Part** partsPtrArray = new Part * [2];
+    partsPtrArray[0] = new Part("Leg_1", Material::eSolidWood);
+    partsPtrArray[1] = new Part("Leg_2", Material::eSolidWood);
 
-    delete pointersArray[0];
-    delete pointersArray[1];
-    delete[] pointersArray;
+    delete partsPtrArray[0];
+    delete partsPtrArray[1];
+    delete[] partsPtrArray;
 
-    // === КОМПОЗИЦИЯ ===
-    std::cout << "\n=== COMPOSITION (Product -> Part) ===" << std::endl;
-    std::cout << "Entering nested block. Creating Product and adding parts..." << std::endl;
+    // === КОМПОЗИЦИЯ (Product -> Part) ===
+    std::cout << "\n=== КОМПОЗИЦИЯ (Product -> Part) ===" << std::endl;
+    std::cout << "Входим во вложенный блок. Создаём изделие и добавляем детали..." << std::endl;
     {
-        Product table("Dining Table", ProductType::Table);
-        table.AddPart(new Part("Tabletop", Material::SolidWood));
-        table.AddPart(new Part("Leg 1", Material::SolidWood));
+        Product table("Dining Table", ProductType::eTable);
+        table.AddPart(new Part("Tabletop", Material::eSolidWood));
+        table.AddPart(new Part("Leg 1", Material::eSolidWood));
 
-        // Попытка нарушения правила: сборка с некомплектом (сработает Правило 6)
-        std::cout << "\n[Attempt to violate rule: assembly with incomplete set]" << std::endl;
+        std::cout << "\n[Попытка нарушения правила: сборка с некомплектом]" << std::endl;
         table.Assemble();
 
         table.PrintState();
     }
-    // При выходе из блока деструктор Product автоматически удалит все детали
-    std::cout << "Left the block. Product and its parts (composition) were destroyed automatically.\n" << std::endl;
+    std::cout << "Вышли из блока. Изделие и его детали (композиция) уничтожены.\n" << std::endl;
 
     // === АГРЕГАЦИЯ ===
-    std::cout << "=== AGGREGATION (Machine -> Part) ===" << std::endl;
-    Part* independentPart = new Part("Test_MDF_Panel", Material::MDF);
+    std::cout << "=== АГРЕГАЦИЯ (Machine -> Part) ===" << std::endl;
+    Part* independentPart = new Part("Test_MDF_Board", Material::eMDF);
 
     {
-        std::cout << "Entering block. Creating machine and assigning external part..." << std::endl;
-        Machine sander("Sanding_Shop2", MachineType::Sanding);
+        std::cout << "Входим в блок. Создаём станок и назначаем ему внешнюю деталь..." << std::endl;
+        Machine sander("Sanding_Shop2", MachineType::eSanding);
         sander.AssignPart(independentPart);
 
-        // Попытка нарушения: шлифовка МДФ (сработает Правило 2)
-        std::cout << "\n[Attempt to violate rule: sanding MDF]" << std::endl;
+        std::cout << "\n[Попытка нарушения правила: шлифовка МДФ]" << std::endl;
         sander.StartProcessing();
 
-        // Попытка нарушения: обработка на сломанном станке (сработает Правило 4)
-        std::cout << "\n[Attempt to violate rule: processing on broken machine]" << std::endl;
-        sander.Break();
+        std::cout << "\n[Попытка нарушения правила: обработка на сломанном станке]" << std::endl;
+        sander.BreakDown();
         sander.StartProcessing();
     }
-    std::cout << "Left the block. Machine (aggregator) was destroyed." << std::endl;
+    std::cout << "Вышли из блока. Станок (агрегатор) уничтожен." << std::endl;
 
-    std::cout << "\n[Checking life of aggregated object]:" << std::endl;
-    independentPart->printState();  // Деталь жива после смерти станка
+    std::cout << "\n[Проверка жизни агрегированного объекта]:" << std::endl;
+    independentPart->PrintState();
 
     delete independentPart;
     delete dynamicPart;
 
     // === РАБОТА ПО ССЫЛКЕ И УКАЗАТЕЛЮ ===
-    std::cout << "\n=== REFERENCE & POINTER USAGE ===" << std::endl;
-    Part partForReference("Rail", Material::SolidWood);
-    Machine* machinePointer = new Machine("Cutting_1", MachineType::Cutting);
+    std::cout << "\n=== РАБОТА ПО ССЫЛКЕ И УКАЗАТЕЛЮ ===" << std::endl;
+    Part partForRef("Rail", Material::eSolidWood);
+    Machine* machinePtr = new Machine("Cutting_1", MachineType::eCutting);
 
-    ProcessOnMachine(partForReference, machinePointer);
+    ProcessOnMachine(partForRef, machinePtr);
 
-    delete machinePointer;
+    delete machinePtr;
 
-    std::cout << "\n=== END OF PROGRAM. DESTROYING STATIC OBJECTS ===" << std::endl;
+    std::cout << "\n=== КОНЕЦ ПРОГРАММЫ. УНИЧТОЖЕНИЕ СТАТИЧЕСКИХ ОБЪЕКТОВ ===" << std::endl;
     return 0;
 }

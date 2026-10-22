@@ -1,61 +1,72 @@
-#include "machine.hpp"
-#include "part.hpp"
+#include "Machine.hpp"
+#include "Part.hpp"
 #include <iostream>
 
-// Конструктор станка с заданным именем и типом
-Machine::Machine(const std::string& name, MachineType type)
-    : name(name), type(type), state(MachineState::Working), currentPart(nullptr) {
-    std::cout << "[Machine] Created: " << name << std::endl;
-}
+namespace furniture
+{
 
-// Деструктор станка. Деталь не уничтожается
-Machine::~Machine() {
-    std::cout << "[Machine] Destroyed: " << name << std::endl;
-}
-
-// Назначение детали для последующей обработки
-void Machine::AssignPart(Part* part) {
-    currentPart = part;
-    std::cout << "[Machine] " << name << ": part assigned for processing." << std::endl;
-}
-
-// Запуск обработки детали с проверкой технологических правил
-void Machine::StartProcessing() {
-    // ПРАВИЛО 4: Работоспособность станка
-    if (state != MachineState::Working) {
-        std::cerr << "[Error] Machine " << name
-            << " cannot operate (state: " << static_cast<int>(state)
-            << "). Maintenance or repair required." << std::endl;
-        return;
+    Machine::Machine(std::string_view name, MachineType type)
+        : m_name{ name }
+        , m_type{ type }
+        , m_state{ MachineState::eWorking }
+        , m_currentPart{ nullptr }
+    {
+        std::cout << "[" << TAG << "] Создан станок: " << m_name << std::endl;
     }
 
-    // Проверка наличия назначенной детали
-    if (currentPart == nullptr) {
-        std::cerr << "[Error] Machine " << name << ": no part assigned." << std::endl;
-        return;
+    Machine::~Machine()
+    {
+        std::cout << "[" << TAG << "] Уничтожен станок: " << m_name << std::endl;
     }
 
-    // ПРАВИЛО 2: Запрет шлифовки МДФ — разрушает защитный слой плиты
-    if (type == MachineType::Sanding && currentPart->GetMaterial() == Material::MDF) {
-        std::cerr << "[Error] Machine " << name
-            << ": sanding MDF is forbidden (destroys protective layer). Part scrapped." << std::endl;
-        return;
+    void Machine::AssignPart(Part* part)
+    {
+        m_currentPart = part;
+        std::cout << "[" << TAG << "] " << m_name << ": назначена деталь для обработки." << std::endl;
     }
 
-    // Успешная обработка: деталь переходит в готовность к следующему этапу
-    std::cout << "[Machine] " << name << ": part processed successfully." << std::endl;
-    currentPart->PrepareForNextStage();
-}
+    void Machine::StartProcessing()
+    {
+        // ПРАВИЛО 4: Работоспособность станка
+        if (m_state != MachineState::eWorking)
+        {
+            std::cerr << "[Ошибка] Станок " << m_name
+                << " не может работать (состояние: "
+                << static_cast<int>(m_state)
+                << "). Требуется ремонт/ТО." << std::endl;
+            return;
+        }
 
-// Аварийная поломка станка
-void Machine::BreakDown() {
-    state = MachineState::Broken;
-    std::cout << "[Machine] " << name << " has broken down!" << std::endl;
-}
+        if (m_currentPart == nullptr)
+        {
+            std::cerr << "[Ошибка] Станок " << m_name << ": не назначена деталь." << std::endl;
+            return;
+        }
 
-// Вывод текущего состояния станка
-void Machine::PrintState() const {
-    std::cout << "[Machine] " << name
-        << ", Type: " << static_cast<int>(type)
-        << ", State: " << static_cast<int>(state) << std::endl;
+        // ПРАВИЛО 2: Запрет шлифовки МДФ — разрушает защитный слой плиты
+        if (m_type == MachineType::eSanding
+            && m_currentPart->GetMaterial() == Material::eMDF)
+        {
+            std::cerr << "[Ошибка] Станок " << m_name
+                << ": шлифовка МДФ запрещена. Деталь отправлена в брак." << std::endl;
+            return;
+        }
+
+        std::cout << "[" << TAG << "] " << m_name << ": деталь успешно обработана." << std::endl;
+        m_currentPart->PrepareForNextStage();
+    }
+
+    void Machine::BreakDown()
+    {
+        m_state = MachineState::eBroken;
+        std::cout << "[" << TAG << "] " << m_name << " сломан!" << std::endl;
+    }
+
+    void Machine::PrintState() const
+    {
+        std::cout << "[" << TAG << "] " << m_name
+            << ", Тип: " << static_cast<int>(m_type)
+            << ", Состояние: " << static_cast<int>(m_state) << std::endl;
+    }
+
 }

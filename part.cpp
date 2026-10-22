@@ -1,42 +1,41 @@
-#include "part.hpp"
+#include "Part.hpp"
 #include <iostream>
 
-// Конструктор по умолчанию: создаёт деталь-заглушку
-Part::Part()
-    : name("unnamed"), material(Material::SolidWood), readyForNextStage(false) {
-    std::cout << "[Part] Created (default): " << name << std::endl;
-}
+namespace furniture
+{
 
-// Конструктор с параметрами: создаёт деталь с заданным именем и материалом
-Part::Part(const std::string& name, Material material)
-    : name(name), material(material), readyForNextStage(false) {
-    std::cout << "[Part] Created: " << name << std::endl;
-}
+    Part::Part()
+        : m_name{ BASE_NAME }
+        , m_material{ Material::eSolidWood }
+        , m_isReadyForNextStage{ false }
+    {
+        std::cout << "[" << TAG << "] Создана деталь (по умолчанию): " << m_name << std::endl;
+    }
 
-// Деструктор: сообщает об уничтожении детали
-Part::~Part() {
-    std::cout << "[Part] Destroyed: " << name << std::endl;
-}
+    Part::Part(std::string_view name, Material material)
+        : m_name{ name }
+        , m_material{ material }
+        , m_isReadyForNextStage{ false }
+    {
+        std::cout << "[" << TAG << "] Создана деталь: " << m_name << std::endl;
+    }
 
-// Перевод детали в состояние готовности к следующему этапу обработки
-void Part::PrepareForNextStage() {
-    readyForNextStage = true;
-    std::cout << "[Part] " << name << " is ready for the next stage." << std::endl;
-}
+    Part::~Part()
+    {
+        std::cout << "[" << TAG << "] Уничтожена деталь: " << m_name << std::endl;
+    }
 
-// Вывод текущего состояния детали в консоль
-void Part::printState() const {
-    std::cout << "[Part] Name: " << name
-        << ", Material: " << static_cast<int>(material)
-        << ", Ready: " << (readyForNextStage ? "yes" : "no") << std::endl;
-}
+    void Part::PrepareForNextStage()
+    {
+        m_isReadyForNextStage = true;
+        std::cout << "[" << TAG << "] " << m_name << " подготовлена к следующему этапу." << std::endl;
+    }
 
-// Получение названия детали
-std::string Part::GetName() const {
-    return name;
-}
+    void Part::PrintState() const
+    {
+        std::cout << "[" << TAG << "] Имя: " << m_name
+            << ", Материал: " << static_cast<int>(m_material)
+            << ", Готова: " << (m_isReadyForNextStage ? "Да" : "Нет") << std::endl;
+    }
 
-// Получение типа материала детали
-Material Part::GetMaterial() const {
-    return material;
 }
