@@ -1,4 +1,4 @@
-#include "Product.hpp"
+ï»¿#include "Product.hpp"
 #include "Part.hpp"
 #include <iostream>
 
@@ -9,30 +9,30 @@ namespace furniture
         : m_name{ name }
         , m_type{ type }
     {
-        std::cout << "[" << TAG << "] Ñîçäàíî èçäåëèå: " << m_name << std::endl;
+        std::cout << "[" << TAG << "] Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¾ Ð¸Ð·Ð´ÐµÐ»Ð¸Ðµ: " << m_name << std::endl;
     }
 
     Product::~Product()
     {
-        std::cout << "[" << TAG << "] Óíè÷òîæåíèå èçäåëèÿ " << m_name
-            << ". Óíè÷òîæàåì êîìïëåêò äåòàëåé..." << std::endl;
+        std::cout << "[" << TAG << "] Ð£Ð½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð¸Ð·Ð´ÐµÐ»Ð¸Ñ " << m_name
+            << ". Ð£Ð½Ð¸Ñ‡Ñ‚Ð¾Ð¶Ð°ÐµÐ¼ ÐºÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚ Ð´ÐµÑ‚Ð°Ð»ÐµÐ¹..." << std::endl;
         for (Part* part : m_parts)
         {
             delete part;
         }
-        std::cout << "[" << TAG << "] Èçäåëèå " << m_name << " ïîëíîñòüþ óíè÷òîæåíî." << std::endl;
+        std::cout << "[" << TAG << "] Ð˜Ð·Ð´ÐµÐ»Ð¸Ðµ " << m_name << " Ð¿Ð¾Ð»Ð½Ð¾ÑÑ‚ÑŒÑŽ ÑƒÐ½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½Ð¾." << std::endl;
     }
 
     void Product::AddPart(Part* part)
     {
         m_parts.push_back(part);
-        std::cout << "[" << TAG << "] Â " << m_name
-            << " äîáàâëåíà äåòàëü: " << part->GetName() << std::endl;
+        std::cout << "[" << TAG << "] Ð’ " << m_name
+            << " Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒ: " << part->GetName() << std::endl;
     }
 
     void Product::Assemble()
     {
-        // ÏÐÀÂÈËÎ 6: Êîìïëåêòíîñòü ïðè ñáîðêå
+        // ÐŸÐ ÐÐ’Ð˜Ð›Ðž 6: ÐšÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚Ð½Ð¾ÑÑ‚ÑŒ Ð¿Ñ€Ð¸ ÑÐ±Ð¾Ñ€ÐºÐµ
         int requiredCount = 0;
         if (m_type == ProductType::eTable)
         {
@@ -49,21 +49,21 @@ namespace furniture
 
         if (static_cast<int>(m_parts.size()) < requiredCount)
         {
-            std::cerr << "[Îøèáêà] Ñáîðêà íåâîçìîæíà! Íåïîëíûé êîìïëåêò äëÿ " << m_name
-                << ". Òðåáóåòñÿ: " << requiredCount
-                << ", åñòü: " << m_parts.size() << std::endl;
+            std::cerr << "[ÐžÑˆÐ¸Ð±ÐºÐ°] Ð¡Ð±Ð¾Ñ€ÐºÐ° Ð½ÐµÐ²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð°! ÐÐµÐ¿Ð¾Ð»Ð½Ñ‹Ð¹ ÐºÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚ Ð´Ð»Ñ " << m_name
+                << ". Ð¢Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ: " << requiredCount
+                << ", ÐµÑÑ‚ÑŒ: " << m_parts.size() << std::endl;
             return;
         }
 
-        std::cout << "[" << TAG << "] " << m_name << " óñïåøíî ñîáðàíî èç "
-            << m_parts.size() << " äåòàëåé!" << std::endl;
+        std::cout << "[" << TAG << "] " << m_name << " ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ ÑÐ¾Ð±Ñ€Ð°Ð½Ð¾ Ð¸Ð· "
+            << m_parts.size() << " Ð´ÐµÑ‚Ð°Ð»ÐµÐ¹!" << std::endl;
     }
 
     void Product::PrintState() const
     {
         std::cout << "[" << TAG << "] " << m_name
-            << ", Òèï: " << static_cast<int>(m_type)
-            << ", Äåòàëåé â êîìïëåêòå: " << m_parts.size() << std::endl;
+            << ", Ð¢Ð¸Ð¿: " << static_cast<int>(m_type)
+            << ", Ð”ÐµÑ‚Ð°Ð»ÐµÐ¹ Ð² ÐºÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚Ðµ: " << m_parts.size() << std::endl;
     }
 
 }

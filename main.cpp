@@ -1,14 +1,14 @@
-#include <iostream>
+п»ї#include <iostream>
 #include "Product.hpp"
 #include "Part.hpp"
 #include "Machine.hpp"
 
 using namespace furniture;
 
-// Функция демонстрирует работу с объектами по ссылке и по указателю
+// Р¤СѓРЅРєС†РёСЏ РґРµРјРѕРЅСЃС‚СЂРёСЂСѓРµС‚ СЂР°Р±РѕС‚Сѓ СЃ РѕР±СЉРµРєС‚Р°РјРё РїРѕ СЃСЃС‹Р»РєРµ Рё РїРѕ СѓРєР°Р·Р°С‚РµР»СЋ
 void ProcessOnMachine(Part& part, Machine* machine)
 {
-    std::cout << "\n--- Передача детали через ссылку и указатель ---" << std::endl;
+    std::cout << "\n--- РџРµСЂРµРґР°С‡Р° РґРµС‚Р°Р»Рё С‡РµСЂРµР· СЃСЃС‹Р»РєСѓ Рё СѓРєР°Р·Р°С‚РµР»СЊ ---" << std::endl;
     machine->AssignPart(&part);
     machine->StartProcessing();
 }
@@ -17,21 +17,21 @@ int main()
 {
     setlocale(LC_ALL, "Russian");
 
-    std::cout << "=== ДЕМОНСТРАЦИЯ ПАМЯТИ И ЖИЗНЕННОГО ЦИКЛА ===" << std::endl;
+    std::cout << "=== Р”Р•РњРћРќРЎРўР РђР¦РРЇ РџРђРњРЇРўР Р Р–РР—РќР•РќРќРћР“Рћ Р¦РРљР›Рђ ===" << std::endl;
 
-    // 1. Статическая инициализация объекта (в стеке)
+    // 1. РЎС‚Р°С‚РёС‡РµСЃРєР°СЏ РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РѕР±СЉРµРєС‚Р° (РІ СЃС‚РµРєРµ)
     Machine staticMachine("Sanding_Shop1", MachineType::eSanding);
 
-    // 2. Динамическая инициализация через new/delete
+    // 2. Р”РёРЅР°РјРёС‡РµСЃРєР°СЏ РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ С‡РµСЂРµР· new/delete
     Part* dynamicPart = new Part("Tabletop_Oak", Material::eSolidWood);
 
-    // 3. Динамический массив объектов (требуется конструктор по умолчанию)
-    std::cout << "\n--- Создание динамического массива объектов ---" << std::endl;
+    // 3. Р”РёРЅР°РјРёС‡РµСЃРєРёР№ РјР°СЃСЃРёРІ РѕР±СЉРµРєС‚РѕРІ (С‚СЂРµР±СѓРµС‚СЃСЏ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ)
+    std::cout << "\n--- РЎРѕР·РґР°РЅРёРµ РґРёРЅР°РјРёС‡РµСЃРєРѕРіРѕ РјР°СЃСЃРёРІР° РѕР±СЉРµРєС‚РѕРІ ---" << std::endl;
     Part* partsArray = new Part[3];
     delete[] partsArray;
 
-    // 4. Массив указателей на динамические объекты
-    std::cout << "\n--- Создание массива указателей на динамические объекты ---" << std::endl;
+    // 4. РњР°СЃСЃРёРІ СѓРєР°Р·Р°С‚РµР»РµР№ РЅР° РґРёРЅР°РјРёС‡РµСЃРєРёРµ РѕР±СЉРµРєС‚С‹
+    std::cout << "\n--- РЎРѕР·РґР°РЅРёРµ РјР°СЃСЃРёРІР° СѓРєР°Р·Р°С‚РµР»РµР№ РЅР° РґРёРЅР°РјРёС‡РµСЃРєРёРµ РѕР±СЉРµРєС‚С‹ ---" << std::endl;
     Part** partsPtrArray = new Part * [2];
     partsPtrArray[0] = new Part("Leg_1", Material::eSolidWood);
     partsPtrArray[1] = new Part("Leg_2", Material::eSolidWood);
@@ -40,47 +40,47 @@ int main()
     delete partsPtrArray[1];
     delete[] partsPtrArray;
 
-    // === КОМПОЗИЦИЯ (Product -> Part) ===
-    std::cout << "\n=== КОМПОЗИЦИЯ (Product -> Part) ===" << std::endl;
-    std::cout << "Входим во вложенный блок. Создаём изделие и добавляем детали..." << std::endl;
+    // === РљРћРњРџРћР—РР¦РРЇ (Product -> Part) ===
+    std::cout << "\n=== РљРћРњРџРћР—РР¦РРЇ (Product -> Part) ===" << std::endl;
+    std::cout << "Р’С…РѕРґРёРј РІРѕ РІР»РѕР¶РµРЅРЅС‹Р№ Р±Р»РѕРє. РЎРѕР·РґР°С‘Рј РёР·РґРµР»РёРµ Рё РґРѕР±Р°РІР»СЏРµРј РґРµС‚Р°Р»Рё..." << std::endl;
     {
         Product table("Dining Table", ProductType::eTable);
         table.AddPart(new Part("Tabletop", Material::eSolidWood));
         table.AddPart(new Part("Leg 1", Material::eSolidWood));
 
-        std::cout << "\n[Попытка нарушения правила: сборка с некомплектом]" << std::endl;
+        std::cout << "\n[РџРѕРїС‹С‚РєР° РЅР°СЂСѓС€РµРЅРёСЏ РїСЂР°РІРёР»Р°: СЃР±РѕСЂРєР° СЃ РЅРµРєРѕРјРїР»РµРєС‚РѕРј]" << std::endl;
         table.Assemble();
 
         table.PrintState();
     }
-    std::cout << "Вышли из блока. Изделие и его детали (композиция) уничтожены.\n" << std::endl;
+    std::cout << "Р’С‹С€Р»Рё РёР· Р±Р»РѕРєР°. РР·РґРµР»РёРµ Рё РµРіРѕ РґРµС‚Р°Р»Рё (РєРѕРјРїРѕР·РёС†РёСЏ) СѓРЅРёС‡С‚РѕР¶РµРЅС‹.\n" << std::endl;
 
-    // === АГРЕГАЦИЯ ===
-    std::cout << "=== АГРЕГАЦИЯ (Machine -> Part) ===" << std::endl;
+    // === РђР“Р Р•Р“РђР¦РРЇ ===
+    std::cout << "=== РђР“Р Р•Р“РђР¦РРЇ (Machine -> Part) ===" << std::endl;
     Part* independentPart = new Part("Test_MDF_Board", Material::eMDF);
 
     {
-        std::cout << "Входим в блок. Создаём станок и назначаем ему внешнюю деталь..." << std::endl;
+        std::cout << "Р’С…РѕРґРёРј РІ Р±Р»РѕРє. РЎРѕР·РґР°С‘Рј СЃС‚Р°РЅРѕРє Рё РЅР°Р·РЅР°С‡Р°РµРј РµРјСѓ РІРЅРµС€РЅСЋСЋ РґРµС‚Р°Р»СЊ..." << std::endl;
         Machine sander("Sanding_Shop2", MachineType::eSanding);
         sander.AssignPart(independentPart);
 
-        std::cout << "\n[Попытка нарушения правила: шлифовка МДФ]" << std::endl;
+        std::cout << "\n[РџРѕРїС‹С‚РєР° РЅР°СЂСѓС€РµРЅРёСЏ РїСЂР°РІРёР»Р°: С€Р»РёС„РѕРІРєР° РњР”Р¤]" << std::endl;
         sander.StartProcessing();
 
-        std::cout << "\n[Попытка нарушения правила: обработка на сломанном станке]" << std::endl;
+        std::cout << "\n[РџРѕРїС‹С‚РєР° РЅР°СЂСѓС€РµРЅРёСЏ РїСЂР°РІРёР»Р°: РѕР±СЂР°Р±РѕС‚РєР° РЅР° СЃР»РѕРјР°РЅРЅРѕРј СЃС‚Р°РЅРєРµ]" << std::endl;
         sander.BreakDown();
         sander.StartProcessing();
     }
-    std::cout << "Вышли из блока. Станок (агрегатор) уничтожен." << std::endl;
+    std::cout << "Р’С‹С€Р»Рё РёР· Р±Р»РѕРєР°. РЎС‚Р°РЅРѕРє (Р°РіСЂРµРіР°С‚РѕСЂ) СѓРЅРёС‡С‚РѕР¶РµРЅ." << std::endl;
 
-    std::cout << "\n[Проверка жизни агрегированного объекта]:" << std::endl;
+    std::cout << "\n[РџСЂРѕРІРµСЂРєР° Р¶РёР·РЅРё Р°РіСЂРµРіРёСЂРѕРІР°РЅРЅРѕРіРѕ РѕР±СЉРµРєС‚Р°]:" << std::endl;
     independentPart->PrintState();
 
     delete independentPart;
     delete dynamicPart;
 
-    // === РАБОТА ПО ССЫЛКЕ И УКАЗАТЕЛЮ ===
-    std::cout << "\n=== РАБОТА ПО ССЫЛКЕ И УКАЗАТЕЛЮ ===" << std::endl;
+    // === Р РђР‘РћРўРђ РџРћ РЎРЎР«Р›РљР• Р РЈРљРђР—РђРўР•Р›Р® ===
+    std::cout << "\n=== Р РђР‘РћРўРђ РџРћ РЎРЎР«Р›РљР• Р РЈРљРђР—РђРўР•Р›Р® ===" << std::endl;
     Part partForRef("Rail", Material::eSolidWood);
     Machine* machinePtr = new Machine("Cutting_1", MachineType::eCutting);
 
@@ -88,6 +88,6 @@ int main()
 
     delete machinePtr;
 
-    std::cout << "\n=== КОНЕЦ ПРОГРАММЫ. УНИЧТОЖЕНИЕ СТАТИЧЕСКИХ ОБЪЕКТОВ ===" << std::endl;
+    std::cout << "\n=== РљРћРќР•Р¦ РџР РћР“Р РђРњРњР«. РЈРќРР§РўРћР–Р•РќРР• РЎРўРђРўРР§Р•РЎРљРРҐ РћР‘РЄР•РљРўРћР’ ===" << std::endl;
     return 0;
 }

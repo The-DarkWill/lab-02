@@ -1,9 +1,9 @@
-#pragma once
+п»ї#pragma once
 
 namespace furniture
 {
 
-    // Типы готовой мебели
+    // РўРёРїС‹ РіРѕС‚РѕРІРѕР№ РјРµР±РµР»Рё
     enum class ProductType
     {
         eTable,
@@ -11,7 +11,7 @@ namespace furniture
         eWardrobe
     };
 
-    // Типы материалов сырья
+    // РўРёРїС‹ РјР°С‚РµСЂРёР°Р»РѕРІ СЃС‹СЂСЊСЏ
     enum class Material
     {
         eSolidWood,
@@ -19,7 +19,7 @@ namespace furniture
         eMetal
     };
 
-    // Типы станков по технологическим этапам
+    // РўРёРїС‹ СЃС‚Р°РЅРєРѕРІ РїРѕ С‚РµС…РЅРѕР»РѕРіРёС‡РµСЃРєРёРј СЌС‚Р°РїР°Рј
     enum class MachineType
     {
         eCutting,
@@ -28,7 +28,7 @@ namespace furniture
         eAssembly
     };
 
-    // Состояния работоспособности станка
+    // РЎРѕСЃС‚РѕСЏРЅРёСЏ СЂР°Р±РѕС‚РѕСЃРїРѕСЃРѕР±РЅРѕСЃС‚Рё СЃС‚Р°РЅРєР°
     enum class MachineState
     {
         eWorking,

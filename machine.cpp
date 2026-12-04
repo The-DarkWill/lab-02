@@ -1,4 +1,4 @@
-#include "Machine.hpp"
+ï»¿#include "Machine.hpp"
 #include "Part.hpp"
 #include <iostream>
 
@@ -11,62 +11,62 @@ namespace furniture
         , m_state{ MachineState::eWorking }
         , m_currentPart{ nullptr }
     {
-        std::cout << "[" << TAG << "] Ñîçäàí ñòàíîê: " << m_name << std::endl;
+        std::cout << "[" << TAG << "] Ð¡Ð¾Ð·Ð´Ð°Ð½ ÑÑ‚Ð°Ð½Ð¾Ðº: " << m_name << std::endl;
     }
 
     Machine::~Machine()
     {
-        std::cout << "[" << TAG << "] Óíè÷òîæåí ñòàíîê: " << m_name << std::endl;
+        std::cout << "[" << TAG << "] Ð£Ð½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½ ÑÑ‚Ð°Ð½Ð¾Ðº: " << m_name << std::endl;
     }
 
     void Machine::AssignPart(Part* part)
     {
         m_currentPart = part;
-        std::cout << "[" << TAG << "] " << m_name << ": íàçíà÷åíà äåòàëü äëÿ îáðàáîòêè." << std::endl;
+        std::cout << "[" << TAG << "] " << m_name << ": Ð½Ð°Ð·Ð½Ð°Ñ‡ÐµÐ½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒ Ð´Ð»Ñ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸." << std::endl;
     }
 
     void Machine::StartProcessing()
     {
-        // ÏÐÀÂÈËÎ 4: Ðàáîòîñïîñîáíîñòü ñòàíêà
+        // ÐŸÐ ÐÐ’Ð˜Ð›Ðž 4: Ð Ð°Ð±Ð¾Ñ‚Ð¾ÑÐ¿Ð¾ÑÐ¾Ð±Ð½Ð¾ÑÑ‚ÑŒ ÑÑ‚Ð°Ð½ÐºÐ°
         if (m_state != MachineState::eWorking)
         {
-            std::cerr << "[Îøèáêà] Ñòàíîê " << m_name
-                << " íå ìîæåò ðàáîòàòü (ñîñòîÿíèå: "
+            std::cerr << "[ÐžÑˆÐ¸Ð±ÐºÐ°] Ð¡Ñ‚Ð°Ð½Ð¾Ðº " << m_name
+                << " Ð½Ðµ Ð¼Ð¾Ð¶ÐµÑ‚ Ñ€Ð°Ð±Ð¾Ñ‚Ð°Ñ‚ÑŒ (ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ: "
                 << static_cast<int>(m_state)
-                << "). Òðåáóåòñÿ ðåìîíò/ÒÎ." << std::endl;
+                << "). Ð¢Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ñ€ÐµÐ¼Ð¾Ð½Ñ‚/Ð¢Ðž." << std::endl;
             return;
         }
 
         if (m_currentPart == nullptr)
         {
-            std::cerr << "[Îøèáêà] Ñòàíîê " << m_name << ": íå íàçíà÷åíà äåòàëü." << std::endl;
+            std::cerr << "[ÐžÑˆÐ¸Ð±ÐºÐ°] Ð¡Ñ‚Ð°Ð½Ð¾Ðº " << m_name << ": Ð½Ðµ Ð½Ð°Ð·Ð½Ð°Ñ‡ÐµÐ½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒ." << std::endl;
             return;
         }
 
-        // ÏÐÀÂÈËÎ 2: Çàïðåò øëèôîâêè ÌÄÔ — ðàçðóøàåò çàùèòíûé ñëîé ïëèòû
+        // ÐŸÐ ÐÐ’Ð˜Ð›Ðž 2: Ð—Ð°Ð¿Ñ€ÐµÑ‚ ÑˆÐ»Ð¸Ñ„Ð¾Ð²ÐºÐ¸ ÐœÐ”Ð¤ â€” Ñ€Ð°Ð·Ñ€ÑƒÑˆÐ°ÐµÑ‚ Ð·Ð°Ñ‰Ð¸Ñ‚Ð½Ñ‹Ð¹ ÑÐ»Ð¾Ð¹ Ð¿Ð»Ð¸Ñ‚Ñ‹
         if (m_type == MachineType::eSanding
             && m_currentPart->GetMaterial() == Material::eMDF)
         {
-            std::cerr << "[Îøèáêà] Ñòàíîê " << m_name
-                << ": øëèôîâêà ÌÄÔ çàïðåùåíà. Äåòàëü îòïðàâëåíà â áðàê." << std::endl;
+            std::cerr << "[ÐžÑˆÐ¸Ð±ÐºÐ°] Ð¡Ñ‚Ð°Ð½Ð¾Ðº " << m_name
+                << ": ÑˆÐ»Ð¸Ñ„Ð¾Ð²ÐºÐ° ÐœÐ”Ð¤ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½Ð°. Ð”ÐµÑ‚Ð°Ð»ÑŒ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð° Ð² Ð±Ñ€Ð°Ðº." << std::endl;
             return;
         }
 
-        std::cout << "[" << TAG << "] " << m_name << ": äåòàëü óñïåøíî îáðàáîòàíà." << std::endl;
+        std::cout << "[" << TAG << "] " << m_name << ": Ð´ÐµÑ‚Ð°Ð»ÑŒ ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚Ð°Ð½Ð°." << std::endl;
         m_currentPart->PrepareForNextStage();
     }
 
     void Machine::BreakDown()
     {
         m_state = MachineState::eBroken;
-        std::cout << "[" << TAG << "] " << m_name << " ñëîìàí!" << std::endl;
+        std::cout << "[" << TAG << "] " << m_name << " ÑÐ»Ð¾Ð¼Ð°Ð½!" << std::endl;
     }
 
     void Machine::PrintState() const
     {
         std::cout << "[" << TAG << "] " << m_name
-            << ", Òèï: " << static_cast<int>(m_type)
-            << ", Ñîñòîÿíèå: " << static_cast<int>(m_state) << std::endl;
+            << ", Ð¢Ð¸Ð¿: " << static_cast<int>(m_type)
+            << ", Ð¡Ð¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ: " << static_cast<int>(m_state) << std::endl;
     }
 
 }
