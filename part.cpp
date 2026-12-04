@@ -1,4 +1,4 @@
-#include "Part.hpp"
+ï»¿#include "Part.hpp"
 #include <iostream>
 
 namespace furniture
@@ -9,7 +9,7 @@ namespace furniture
         , m_material{ Material::eSolidWood }
         , m_isReadyForNextStage{ false }
     {
-        std::cout << "[" << TAG << "] Ñîçäàíà äåòàëü (ïî óìîë÷àíèþ): " << m_name << std::endl;
+        std::cout << "[" << TAG << "] Ð¡Ð¾Ð·Ð´Ð°Ð½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒ (Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ): " << m_name << std::endl;
     }
 
     Part::Part(std::string_view name, Material material)
@@ -17,25 +17,25 @@ namespace furniture
         , m_material{ material }
         , m_isReadyForNextStage{ false }
     {
-        std::cout << "[" << TAG << "] Ñîçäàíà äåòàëü: " << m_name << std::endl;
+        std::cout << "[" << TAG << "] Ð¡Ð¾Ð·Ð´Ð°Ð½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒ: " << m_name << std::endl;
     }
 
     Part::~Part()
     {
-        std::cout << "[" << TAG << "] Óíè÷òîæåíà äåòàëü: " << m_name << std::endl;
+        std::cout << "[" << TAG << "] Ð£Ð½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒ: " << m_name << std::endl;
     }
 
     void Part::PrepareForNextStage()
     {
         m_isReadyForNextStage = true;
-        std::cout << "[" << TAG << "] " << m_name << " ïîäãîòîâëåíà ê ñëåäóþùåìó ýòàïó." << std::endl;
+        std::cout << "[" << TAG << "] " << m_name << " Ð¿Ð¾Ð´Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð° Ðº ÑÐ»ÐµÐ´ÑƒÑŽÑ‰ÐµÐ¼Ñƒ ÑÑ‚Ð°Ð¿Ñƒ." << std::endl;
     }
 
     void Part::PrintState() const
     {
-        std::cout << "[" << TAG << "] Èìÿ: " << m_name
-            << ", Ìàòåðèàë: " << static_cast<int>(m_material)
-            << ", Ãîòîâà: " << (m_isReadyForNextStage ? "Äà" : "Íåò") << std::endl;
+        std::cout << "[" << TAG << "] Ð˜Ð¼Ñ: " << m_name
+            << ", ÐœÐ°Ñ‚ÐµÑ€Ð¸Ð°Ð»: " << static_cast<int>(m_material)
+            << ", Ð“Ð¾Ñ‚Ð¾Ð²Ð°: " << (m_isReadyForNextStage ? "Ð”Ð°" : "ÐÐµÑ‚") << std::endl;
     }
 
 }
